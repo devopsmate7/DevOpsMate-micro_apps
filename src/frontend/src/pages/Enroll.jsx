@@ -107,7 +107,17 @@ export default function Enroll() {
         {step === "terms" ? (
           <div className="panel enroll-panel">
             <p>
-              Amount: <strong>{info ? `₹${Number(info.price_inr).toLocaleString("en-IN")}` : "…"}</strong>
+              Amount:{" "}
+              {info?.compare_at_inr > info?.price_inr ? (
+                <>
+                  <del style={{ color: "#8a94a6", marginRight: 8 }}>
+                    ₹{Number(info.compare_at_inr).toLocaleString("en-IN")}
+                  </del>
+                  <strong>₹{Number(info.price_inr).toLocaleString("en-IN")}</strong>
+                </>
+              ) : (
+                <strong>{info ? `₹${Number(info.price_inr).toLocaleString("en-IN")}` : "…"}</strong>
+              )}
             </p>
             <label className="consent-check" htmlFor="enroll-terms">
               <input

@@ -32,9 +32,18 @@ export default function CourseDetail() {
 
   function priceLabel() {
     if (!course) return "";
+    if (course.compare_at_inr > course.price_inr) {
+      return (
+        <span>
+          <del style={{ color: "#8a94a6", fontSize: 18, marginRight: 8 }}>
+            ₹{Number(course.compare_at_inr).toLocaleString("en-IN")}
+          </del>
+          <span>₹{Number(course.price_inr).toLocaleString("en-IN")}</span>
+        </span>
+      );
+    }
     if (course.price_display) return course.price_display;
     if (course.price_inr > 0) return `₹${Number(course.price_inr).toLocaleString("en-IN")}`;
-    if (course.slug === "interview-support") return "₹9,999";
     return "Contact for fee";
   }
 

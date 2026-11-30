@@ -214,8 +214,9 @@ COURSES: List[Course] = [
             "45-day hard drill across 15 modules — learn, practice, mock, review. "
             "2045 Q/A · 33 unique company asked questions."
         ),
-        price_inr=9999,
-        price_display="₹9,999",
+        price_inr=7999,
+        compare_at_inr=9999,
+        price_display="₹7,999",
         pricing_note="UPI · confirm after WhatsApp proof",
         level="Career support",
         duration="45 days",
@@ -270,8 +271,9 @@ COURSES: List[Course] = [
             "Offline ZIP of real interview vaults across Linux, Docker, K8s, Terraform, CI/CD, AWS, and more. "
             "2045 Q/A · 33 unique company asked questions."
         ),
-        price_inr=1999,
-        price_display="₹1,999",
+        price_inr=999,
+        compare_at_inr=1999,
+        price_display="₹999",
         pricing_note="UPI · ZIP after approval",
         level="Career prep",
         duration="Offline",

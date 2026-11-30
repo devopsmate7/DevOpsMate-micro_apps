@@ -100,7 +100,10 @@ export default function PayPack() {
           <div className="panel" style={{ marginTop: 20 }}>
             <h2 className="panel-title">{info.title}</h2>
             <p>
-              Amount: <strong>₹{info.price_inr}</strong>
+              Amount: <del style={{ color: "#8a94a6", marginRight: 8 }}>
+                ₹{Number(info.compare_at_inr || 1999).toLocaleString("en-IN")}
+              </del>{" "}
+              <strong>₹{info.price_inr}</strong>
             </p>
             <p className="upi-highlight">
               UPI: {info.upi_id}

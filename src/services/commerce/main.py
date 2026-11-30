@@ -24,12 +24,12 @@ CATALOG: Dict[str, Dict[str, Any]] = {
     "c-job-support": {"title": "Job Support", "price_inr": 20000, "slug": "job-support"},
     "c-interview-support": {
         "title": "Interview Support",
-        "price_inr": int(os.getenv("INTERVIEW_SUPPORT_PRICE_INR", "9999")),
+        "price_inr": int(os.getenv("INTERVIEW_SUPPORT_PRICE_INR", "7999")),
         "slug": "interview-support",
     },
     "c-interview-qa-offline": {
         "title": "Real DevOps & Cloud Interview Questions",
-        "price_inr": int(os.getenv("PACK_PRICE_INR", "1999")),
+        "price_inr": int(os.getenv("PACK_PRICE_INR", "999")),
         "slug": "interview-qa-offline",
     },
     "c-1on1-connect": {"title": "1:1 Connect", "price_inr": 99, "slug": "1on1-connect"},
@@ -185,6 +185,7 @@ class PackPayInfo(BaseModel):
     course_id: str
     title: str
     price_inr: int
+    compare_at_inr: Optional[int] = None
     upi_id: str
     upi_id_alt: str
 
@@ -406,6 +407,7 @@ def pack_pay_info():
         course_id=PACK_COURSE_ID,
         title=meta["title"],
         price_inr=meta["price_inr"],
+        compare_at_inr=1999,
         upi_id=UPI_ID,
         upi_id_alt=UPI_ID_ALT,
     )
@@ -486,6 +488,11 @@ def enroll_pay_info(slug: str):
         course_id=meta["course_id"],
         title=meta["title"],
         price_inr=int(meta["price_inr"] or 0),
+        compare_at_inr=(
+            9999 if meta["course_id"] == INTERVIEW_SUPPORT_COURSE_ID else
+            1999 if meta["course_id"] == PACK_COURSE_ID else
+            None
+        ),
         upi_id=UPI_ID,
         upi_id_alt=UPI_ID_ALT,
     )
